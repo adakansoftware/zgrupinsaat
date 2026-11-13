@@ -30,6 +30,7 @@ export function ServicesSection() {
             <Link
               key={service.title}
               href={service.href}
+              prefetch={false}
               className={`group hover-lift relative cursor-pointer overflow-hidden border border-border/50 bg-card ${
                 index === 0 ? 'md:col-span-2 md:row-span-2' : ''
               }`}

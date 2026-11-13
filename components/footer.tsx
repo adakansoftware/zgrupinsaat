@@ -17,7 +17,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       <div className="mx-auto max-w-[1400px] px-6 py-16 lg:px-8 lg:py-20">
         <div className="relative z-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           <div className="lg:col-span-1">
-            <Link href="/" className="mb-6 flex min-w-0 items-center gap-3">
+            <Link href="/" prefetch={false} className="mb-6 flex min-w-0 items-center gap-3">
               <div className="relative flex h-11 w-14 shrink-0 items-center justify-center overflow-visible">
                 <Image
                   src="/images/z-grup-logo-small.png"
@@ -57,13 +57,13 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             <ul className="space-y-3">
               {siteQuickLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                  <Link href={link.href} prefetch={false} className="text-sm text-muted-foreground transition-colors hover:text-primary">
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/kvkk-aydinlatma-metni" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                <Link href="/kvkk-aydinlatma-metni" prefetch={false} className="text-sm text-muted-foreground transition-colors hover:text-primary">
                   KVKK Aydınlatma Metni
                 </Link>
               </li>
@@ -75,7 +75,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             <ul className="space-y-3">
               {footerServiceLinks.map((service) => (
                 <li key={service.href}>
-                  <Link href={service.href} className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                  <Link href={service.href} prefetch={false} className="text-sm text-muted-foreground transition-colors hover:text-primary">
                     {service.label}
                   </Link>
                 </li>

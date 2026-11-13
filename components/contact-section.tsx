@@ -181,7 +181,7 @@ export function ContactSection({ settings, mapsEmbedUrl = '' }: ContactSectionPr
 
               <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] px-4 py-4 text-sm leading-7 text-foreground/60">
                 Kişisel verileriniz, talebinizin değerlendirilmesi ve sizinle iletişime geçilmesi amacıyla işlenmektedir. Detaylı bilgi için{' '}
-                <Link href="/kvkk-aydinlatma-metni" className="font-medium text-foreground underline decoration-foreground/20 underline-offset-4 transition hover:decoration-foreground">
+                <Link href="/kvkk-aydinlatma-metni" prefetch={false} className="font-medium text-foreground underline decoration-foreground/20 underline-offset-4 transition hover:decoration-foreground">
                   KVKK Aydınlatma Metni&apos;ni
                 </Link>{' '}
                 inceleyebilirsiniz.

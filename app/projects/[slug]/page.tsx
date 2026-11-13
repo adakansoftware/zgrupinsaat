@@ -95,7 +95,7 @@ export default async function ProjectDetailPage({
         <div className="pointer-events-none absolute top-20 left-[10%] h-40 w-40 rounded-full bg-primary/8 blur-[110px]" />
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-6 lg:px-8">
-          <Link href="/projects" className="glass-surface mb-8 inline-flex h-12 items-center gap-3 px-5 text-sm font-semibold text-foreground">
+          <Link href="/projects" prefetch={false} className="glass-surface mb-8 inline-flex h-12 items-center gap-3 px-5 text-sm font-semibold text-foreground">
             <ArrowLeft className="h-4 w-4 text-primary" />
             Tüm İşlere Dön
           </Link>

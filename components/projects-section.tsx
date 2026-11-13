@@ -34,7 +34,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             </h2>
           </div>
           <div className="lg:max-w-sm">
-            <Link href="/projects" className="mt-4 flex items-center gap-2 text-sm font-semibold text-foreground lg:justify-end">
+            <Link href="/projects" prefetch={false} className="mt-4 flex items-center gap-2 text-sm font-semibold text-foreground lg:justify-end">
               <span>Saha işlerini incele</span>
               <ArrowRight className="h-4 w-4 text-primary" />
             </Link>
@@ -43,7 +43,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
         {featuredProject ? (
           <div className="grid gap-5 lg:grid-cols-5">
-            <Link href={`/projects/${featuredProject.slug}`} className="group relative cursor-pointer overflow-hidden lg:col-span-3 lg:row-span-2">
+            <Link href={`/projects/${featuredProject.slug}`} prefetch={false} className="group relative cursor-pointer overflow-hidden lg:col-span-3 lg:row-span-2">
               <div className="deep-shadow relative h-full min-h-[680px] sm:min-h-[550px] lg:min-h-full">
                 <Image
                   src={featuredProject.cardImage || featuredProject.coverImage || '/images/project-1.jpg'}
@@ -88,7 +88,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
             <div className="grid gap-5 lg:col-span-2">
               {otherProjects.map((project) => (
-                <Link key={project.id} href={`/projects/${project.slug}`} className="group hover-lift relative cursor-pointer overflow-hidden">
+                <Link key={project.id} href={`/projects/${project.slug}`} prefetch={false} className="group hover-lift relative cursor-pointer overflow-hidden">
                   <div className="flex h-full flex-col border border-border/30 bg-card sm:flex-row">
                     <div className="relative h-48 w-full shrink-0 overflow-hidden sm:h-auto sm:w-44 lg:w-48">
                       <Image

@@ -74,7 +74,7 @@ export const fleetItems = [
     capacity: 'Su Tankeri / Arazöz',
     description: 'Şantiye içi sulama, yol temizliği, toz kontrolü ve saha destek ihtiyaçları için kullanılan Ford 2524 su tankeri / arazöz.',
     specs: ['Ford 2524 x1', 'Su Tankeri / Arazöz', 'Toz Kontrolü'],
-    image: '/images/fleet-arazoz-truck.png',
+    image: '/images/fleet-arazoz-truck.webp',
   },
   {
     name: 'Toprak Silindiri',

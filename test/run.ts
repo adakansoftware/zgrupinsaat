@@ -30,6 +30,7 @@ async function run() {
   const { isCleanPublicPathUrl, isPathInside } = await import('../lib/path-security.ts')
   const { shouldPersistOperationalState } = await import('../lib/build-phase-core.ts')
   const { isHealthReady } = await import('../lib/health-core.ts')
+  const { shouldCachePublicPageRequest } = await import('../lib/public-page-cache-core.ts')
   const { resolveDatabaseConnection } = await import('../lib/database-connection-core.ts')
   assert.equal(shouldPersistOperationalState('phase-production-build'), false)
   assert.equal(shouldPersistOperationalState(undefined), true)
@@ -37,6 +38,14 @@ async function run() {
   assert.equal(isHealthReady({ contentStore: 'file', dataReady: false, databaseReady: true }), false)
   assert.equal(isHealthReady({ contentStore: 'postgres', dataReady: false, databaseReady: true }), true)
   assert.equal(isHealthReady({ contentStore: 'postgres', dataReady: true, databaseReady: false }), false)
+  assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/', 'GET', new Headers({ accept: 'text/html' })), true)
+  assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/services/hafriyat-kazi-isleri', 'GET', new Headers({ accept: 'text/html' })), true)
+  assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/admin', 'GET', new Headers({ accept: 'text/html' })), false)
+  assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/api/health', 'GET', new Headers({ accept: 'text/html' })), false)
+  assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/?utm_source=test', 'GET', new Headers({ accept: 'text/html' })), false)
+  assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/', 'GET', new Headers({ accept: 'text/x-component', rsc: '1' })), false)
+  assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/', 'GET', new Headers({ accept: 'text/html', cookie: 'admin_session=x' })), false)
+  assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/', 'POST', new Headers({ accept: 'text/html' })), false)
   assert.equal(shouldRestorePrimaryJsonSource('backup'), true)
   assert.equal(shouldRestorePrimaryJsonSource('default'), false)
   assert.deepEqual(
@@ -50,6 +59,48 @@ async function run() {
     resolveDatabaseConnection({ databaseUrl: 'postgres://direct.example/db' }),
     { connectionString: 'postgres://direct.example/db' },
   )
+  const databaseModuleSource = await readFile(path.join(process.cwd(), 'lib', 'db.ts'), 'utf8')
+  assert.match(databaseModuleSource, /export const getDbPool = cache\(/)
+  const packageJson = JSON.parse(await readFile(path.join(process.cwd(), 'package.json'), 'utf8')) as { scripts?: Record<string, string> }
+  assert.equal(packageJson.scripts?.build, 'next build --webpack')
+
+  const siteContentSource = await readFile(path.join(process.cwd(), 'lib/site-content.ts'), 'utf8')
+  assert.doesNotMatch(siteContentSource, /fleet-arazoz-truck\.png/)
+  assert.match(siteContentSource, /fleet-arazoz-truck\.webp/)
+  const fleetContentSource = await readFile(path.join(process.cwd(), 'data/fleet.json'), 'utf8')
+  assert.doesNotMatch(fleetContentSource, /fleet-arazoz-truck\.png/)
+  assert.match(fleetContentSource, /fleet-arazoz-truck\.webp/)
+  const servicesContentSource = await readFile(path.join(process.cwd(), 'data/services.json'), 'utf8')
+  assert.doesNotMatch(servicesContentSource, /fleet-arazoz-truck\.png/)
+  assert.match(servicesContentSource, /fleet-arazoz-truck\.webp/)
+  await access(path.join(process.cwd(), 'public/images/fleet-arazoz-truck.webp'))
+
+  const heroSource = await readFile(path.join(process.cwd(), 'components/hero.tsx'), 'utf8')
+  assert.match(heroSource, /src="\/images\/hero-main\.avif"/)
+  await access(path.join(process.cwd(), 'public/images/hero-main.avif'))
+  const publicLinkFiles = [
+    'app/fleet/[slug]/page.tsx',
+    'app/not-found.tsx',
+    'app/projects/[slug]/page.tsx',
+    'components/contact-section.tsx',
+    'components/cta-section.tsx',
+    'components/fleet-section.tsx',
+    'components/footer.tsx',
+    'components/hero.tsx',
+    'components/navbar.tsx',
+    'components/page-hero.tsx',
+    'components/projects-section.tsx',
+    'components/services-section.tsx',
+  ]
+
+  for (const file of publicLinkFiles) {
+    const source = await readFile(path.join(process.cwd(), file), 'utf8')
+    const linkTags = source.match(/<Link\b[\s\S]*?>/g) || []
+    assert.ok(linkTags.length > 0, `${file} içinde Link bulunamadı.`)
+    for (const tag of linkTags) {
+      assert.match(tag, /prefetch=\{false\}/, `${file} içinde otomatik prefetch açık: ${tag}`)
+    }
+  }
   const {
     PUBLIC_PHONE_DISPLAY,
     PUBLIC_PHONE_TEL,

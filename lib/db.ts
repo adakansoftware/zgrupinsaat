@@ -1,5 +1,6 @@
 import { Pool, type PoolClient, type QueryResultRow } from 'pg'
 import { getCloudflareContext } from '@opennextjs/cloudflare'
+import { cache } from 'react'
 import { resolveDatabaseConnection } from '@/lib/database-connection-core'
 import { env } from '@/lib/env'
 
@@ -36,7 +37,7 @@ function createPool(hyperdriveConnectionString?: string) {
   })
 }
 
-export function getDbPool() {
+export const getDbPool = cache(() => {
   const hyperdriveConnectionString = getHyperdriveConnectionString()
 
   if (hyperdriveConnectionString) {
@@ -48,7 +49,7 @@ export function getDbPool() {
   }
 
   return globalThis.__zgrupPgPool
-}
+})
 
 export async function withDbClient<T>(run: (client: PoolClient) => Promise<T>) {
   const client = await getDbPool().connect()

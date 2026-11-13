@@ -101,7 +101,7 @@ export default async function FleetDetailPage({ params }: FleetDetailPageProps) 
               <h3 className="text-2xl font-black text-foreground sm:text-3xl">Model ve kullanım kartları</h3>
             </div>
 
-            <Link href="/fleet" className="text-sm font-bold text-primary transition-opacity hover:opacity-80">
+            <Link href="/fleet" prefetch={false} className="text-sm font-bold text-primary transition-opacity hover:opacity-80">
               Filoya Geri Dön
             </Link>
           </div>

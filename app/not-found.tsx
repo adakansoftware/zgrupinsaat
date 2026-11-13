@@ -13,7 +13,7 @@ export default function NotFound() {
             İçerik taşınmış, kaldırılmış veya bağlantı hatalı olabilir. Ana sayfaya dönerek gezinmeye devam edebilirsiniz.
           </p>
           <div className="mt-8 flex justify-center">
-            <Link href="/" className="inline-flex h-12 items-center gap-2 bg-primary px-6 text-xs font-bold uppercase tracking-wider text-primary-foreground transition hover:bg-primary/90">
+            <Link href="/" prefetch={false} className="inline-flex h-12 items-center gap-2 bg-primary px-6 text-xs font-bold uppercase tracking-wider text-primary-foreground transition hover:bg-primary/90">
               Ana sayfaya dön
               <ChevronRight className="h-4 w-4" />
             </Link>

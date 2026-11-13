@@ -50,7 +50,7 @@ export function CTASection({ settings }: { settings: SiteSettings }) {
                 </Button>
               ) : null}
               <Button asChild size="lg" variant="outline" className="h-14 w-full gap-2 border-border/50 bg-secondary/30 px-8 text-sm font-bold uppercase tracking-wider text-foreground hover:bg-secondary/50 sm:w-auto">
-                <Link href="/contact">
+                <Link href="/contact" prefetch={false}>
                   Teklif Talebi
                   <ChevronRight className="h-5 w-5" />
                 </Link>

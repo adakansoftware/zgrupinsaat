@@ -38,6 +38,7 @@ export function FleetSection({ items, stats }: FleetSectionProps) {
             <Link
               key={item.slug}
               href={getFleetHref(item.slug)}
+              prefetch={false}
               className="group hover-lift relative overflow-hidden border border-border/40 bg-card transition-colors hover:border-primary/50"
             >
               <div className="flex flex-col lg:flex-row">

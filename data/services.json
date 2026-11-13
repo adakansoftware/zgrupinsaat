@@ -166,7 +166,7 @@
     "title": "Arazöz / Su Tankeri",
     "description": "Şantiye içi sulama, yol temizliği, toz kontrolü ve saha destek ihtiyaçlarında arazöz ve su tankeri planlı şekilde yönlendirilir.",
     "metaDescription": "Arazöz ve su tankeri hizmetimiz şantiye içi sulama, toz kontrolü ve saha temizliği için planlı destek sağlar.",
-    "image": "/images/fleet-arazoz-truck.png",
+    "image": "/images/fleet-arazoz-truck.webp",
     "highlights": ["Şantiye içi sulama", "Toz kontrolü", "Yol temizliği", "Saha desteği"],
     "scope": "Arazöz desteği, özellikle yoğun araç trafiği olan sahalarda toz kontrolü, zemin nemlendirme ve yol temizliğini düzenli hale getirir. Gün içindeki saha temposuna göre periyotlu veya ihtiyaç bazlı kullanım planı oluşturulabilir.",
     "useCases": ["Toz bastırma gereken şantiyeler", "Saha içi yol temizliği", "Geçici sulama ve günlük destek işleri"],

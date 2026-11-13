@@ -147,7 +147,7 @@
       "capacity": "Su Tankeri / Arazöz",
       "description": "Şantiye içi sulama, yol temizliği, toz kontrolü ve saha destek ihtiyaçları için kullanılan Ford 2524 su tankeri / arazöz.",
       "specs": ["Ford 2524 x1", "Su Tankeri / Arazöz", "Toz Kontrolü"],
-      "image": "/images/fleet-arazoz-truck.png",
+      "image": "/images/fleet-arazoz-truck.webp",
       "detailTitle": "Arazöz aracının kullanım kapsamı",
       "detailDescription": "Şantiye içi toz kontrolü, yol sulama ve temizlik ihtiyaçlarında tek araçla birden fazla saha destek görevini karşılıyoruz.",
       "models": [
@@ -156,7 +156,7 @@
           "quantity": "1 Adet",
           "role": "Su tankeri platformu",
           "details": "Saha içi sulama, servis yolu ıslatma ve şantiyede operasyonu destekleyen temel arazöz aracıdır.",
-          "image": "/images/fleet-arazoz-truck.png"
+          "image": "/images/fleet-arazoz-truck.webp"
         }
       ]
     },

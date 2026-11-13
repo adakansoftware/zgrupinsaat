@@ -43,7 +43,7 @@ export function PageHero({ title, description, image, primaryCta }: PageHeroProp
                   <ChevronRight className="h-4 w-4" />
                 </a>
               ) : (
-                <Link href={primaryCta.href} className="btn-premium inline-flex min-h-14 max-w-full items-center gap-3 whitespace-normal px-6 text-center sm:px-8">
+                <Link href={primaryCta.href} prefetch={false} className="btn-premium inline-flex min-h-14 max-w-full items-center gap-3 whitespace-normal px-6 text-center sm:px-8">
                   {primaryCta.label}
                   <ChevronRight className="h-4 w-4" />
                 </Link>

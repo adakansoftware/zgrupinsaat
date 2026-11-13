@@ -68,7 +68,7 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
       >
         <div className="mx-auto max-w-[1400px] px-6 lg:px-8">
           <nav className="flex h-20 items-center justify-between lg:h-24">
-            <Link href="/" className="group flex items-center gap-3">
+            <Link href="/" prefetch={false} className="group flex items-center gap-3">
               <div className="relative flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden">
                 <Image
                   src="/images/z-grup-logo-small.png"
@@ -91,6 +91,7 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
                   <Link
                     key={link.href}
                     href={link.href}
+                    prefetch={false}
                     aria-current={isActive ? 'page' : undefined}
                     className={`group relative px-5 py-2.5 text-[13px] font-semibold uppercase tracking-wide transition-colors duration-300 ${
                       isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
@@ -128,7 +129,7 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
                 </a>
               ) : null}
               <Button asChild className="h-11 gap-2 bg-primary px-6 text-xs font-bold uppercase tracking-wider text-primary-foreground hover:bg-primary/90">
-                <Link href="/contact">
+                <Link href="/contact" prefetch={false}>
                   Teklif Al
                   <ChevronRight className="h-4 w-4" />
                 </Link>
@@ -168,6 +169,7 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={false}
                 onClick={closeMobileMenu}
                 aria-current={isActive ? 'page' : undefined}
                 className={`block px-4 py-3.5 text-base font-semibold uppercase tracking-wide transition-colors ${
@@ -194,7 +196,7 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
               </a>
             ) : null}
             <Button asChild className="h-12 w-full bg-primary font-bold uppercase tracking-wider text-primary-foreground hover:bg-primary/90">
-              <Link href="/contact" onClick={closeMobileMenu}>Teklif Al</Link>
+              <Link href="/contact" prefetch={false} onClick={closeMobileMenu}>Teklif Al</Link>
             </Button>
           </div>
         </div>
