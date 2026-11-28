@@ -30,7 +30,7 @@ async function run() {
   const { isCleanPublicPathUrl, isPathInside } = await import('../lib/path-security.ts')
   const { shouldPersistOperationalState } = await import('../lib/build-phase-core.ts')
   const { isHealthReady } = await import('../lib/health-core.ts')
-  const { shouldCachePublicPageRequest } = await import('../lib/public-page-cache-core.ts')
+  const { buildPublicPageCacheKey, shouldCachePublicPageRequest } = await import('../lib/public-page-cache-core.ts')
   const { resolveDatabaseConnection } = await import('../lib/database-connection-core.ts')
   assert.equal(shouldPersistOperationalState('phase-production-build'), false)
   assert.equal(shouldPersistOperationalState(undefined), true)
@@ -46,6 +46,7 @@ async function run() {
   assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/', 'GET', new Headers({ accept: 'text/x-component', rsc: '1' })), false)
   assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/', 'GET', new Headers({ accept: 'text/html', cookie: 'admin_session=x' })), false)
   assert.equal(shouldCachePublicPageRequest('https://zgrupinsaat.com/', 'POST', new Headers({ accept: 'text/html' })), false)
+  assert.equal(buildPublicPageCacheKey('https://zgrupinsaat.com/', 'deploy-123'), 'https://zgrupinsaat.com/?__zgrup_cache=deploy-123')
   assert.equal(shouldRestorePrimaryJsonSource('backup'), true)
   assert.equal(shouldRestorePrimaryJsonSource('default'), false)
   assert.deepEqual(
@@ -78,6 +79,12 @@ async function run() {
   const heroSource = await readFile(path.join(process.cwd(), 'components/hero.tsx'), 'utf8')
   assert.match(heroSource, /src="\/images\/hero-main\.avif"/)
   await access(path.join(process.cwd(), 'public/images/hero-main.avif'))
+
+  const footerSource = await readFile(path.join(process.cwd(), 'components/footer.tsx'), 'utf8')
+  assert.match(footerSource, /localFont\(/)
+  assert.match(footerSource, /sfProDisplay\.className/)
+  assert.match(footerSource, /Designed by/)
+  await access(path.join(process.cwd(), 'public/fonts/sf-pro-display-regular-subset.otf'))
   const publicLinkFiles = [
     'app/fleet/[slug]/page.tsx',
     'app/not-found.tsx',

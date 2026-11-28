@@ -1,10 +1,18 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import localFont from 'next/font/local'
 import { Instagram, Mail, MapPin, Phone } from 'lucide-react'
 import { isRealPhoneValue } from '@/lib/contact-utils'
 import { PUBLIC_PHONE_TEL } from '@/lib/contact-details'
 import type { SiteSettings } from '@/lib/store'
 import { footerServiceLinks, siteQuickLinks } from '@/lib/site-content'
+
+const sfProDisplay = localFont({
+  src: '../public/fonts/sf-pro-display-regular-subset.otf',
+  display: 'swap',
+  preload: false,
+  weight: '400',
+})
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   const hasPhone = isRealPhoneValue(settings.contactPhone)
@@ -124,8 +132,8 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       <div className="relative z-10 border-t border-border/30">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-6 py-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <div className="text-xs text-muted-foreground">© {new Date().getFullYear()} {settings.companyName}. Tüm hakları saklıdır.</div>
-          <div className="break-words text-xs text-muted-foreground">
-            Design by{' '}
+          <div className={`${sfProDisplay.className} break-words text-xs text-muted-foreground`}>
+            Designed by{' '}
             <a
               href="https://www.adakansoftware.com"
               target="_blank"

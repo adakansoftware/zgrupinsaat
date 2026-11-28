@@ -1,5 +1,11 @@
 const publicPagePattern = /^\/(?:$|about|contact|fleet(?:\/[^/]+)?|kvkk-aydinlatma-metni|projects(?:\/[^/]+)?|services(?:\/[^/]+)?)$/
 
+export function buildPublicPageCacheKey(urlValue: string, deploymentId: string) {
+  const url = new URL(urlValue)
+  url.searchParams.set('__zgrup_cache', deploymentId)
+  return url.toString()
+}
+
 export function shouldCachePublicPageRequest(urlValue: string, method: string, headers: Headers) {
   if (method !== 'GET') return false
 
